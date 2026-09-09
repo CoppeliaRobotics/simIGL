@@ -1,5 +1,5 @@
 function sysCall_init()
-    local sim = require 'sim'
+    local sim = require 'sim-1'
     local simUI = require 'simUI'
     local simIGL = require 'simIGL'
     local sel = sim.getObjectSel()
