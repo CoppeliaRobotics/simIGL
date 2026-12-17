@@ -54,7 +54,7 @@
                 <description>mesh</description>
             </param>
             <param name="transformFunc" type="string">
-                <description>rigid transform as a function of time (0..1); must return a 4x4 transform matrix as 12/16 values</description>
+                <description>rigid transform as a function of time (0..1); must return a 4×4 transform matrix as 12/16 values</description>
             </param>
             <param name="timeSteps" type="int">
                 <description>number of time steps</description>
@@ -364,7 +364,7 @@
         </params>
         <return>
             <param name="transform" type="table" item-type="double">
-                <description>a 4x4 transform matrix as 12/16 values</description>
+                <description>a 4×4 transform matrix as 12/16 values</description>
             </param>
         </return>
     </script-function>
