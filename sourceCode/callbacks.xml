@@ -2,7 +2,11 @@
 <?xml-stylesheet type="text/xsl" href="callbacks.xsl"?>
 
 <plugin name="simIGL" info="libigl-based geometry processing plugin" author="federico.ferri.it@gmail.com">
-    <description>Wrapper for libigl</description>
+    <description>
+        The simIGL plugin provides some functions from the libigl library to edit coppeliaSim meshes, such as
+        boolean operations, geodesic distance queries, volume calculations, tetrahedralization, and swept-volume
+        generation.
+    </description>
     <command name="meshBoolean">
         <description>Compute several boolean operations on the meshes specified by vertices and (triangle) indices</description>
         <categories>
@@ -78,21 +82,21 @@
             <param name="m" type="mesh">
                 <description>mesh</description>
             </param>
-            <param name="vs" type="table" item-type="int">
+            <param name="vs" type="int[]">
                 <description>indices of source vertices</description>
             </param>
-            <param name="fs" type="table" item-type="int">
+            <param name="fs" type="int[]">
                 <description>indices of source faces</description>
             </param>
-            <param name="vt" type="table" item-type="int">
+            <param name="vt" type="int[]">
                 <description>indices of target vertices</description>
             </param>
-            <param name="ft" type="table" item-type="int">
+            <param name="ft" type="int[]">
                 <description>indices of target faces</description>
             </param>
         </params>
         <return>
-            <param name="distances" type="table" item-type="double">
+            <param name="distances" type="double[]">
                 <description>output vector which lists first the distances for the target vertices, and then for the target faces</description>
             </param>
         </return>
@@ -140,15 +144,15 @@
             <param name="uee" type="grid" item-type="int">
                 <description>list of indices into E, so that the consecutive segment of indices uEE.segment(uEC(i),uEC(i+1)-uEC(i)) lists all directed edges sharing the ith unique edge</description>
             </param>
-            <param name="indices" type="table" item-type="int" default="{}">
+            <param name="indices" type="int[]" default="{}">
                 <description>indices of faces to consider, or empty for all</description>
             </param>
         </params>
         <return>
-            <param name="r" type="table" item-type="int">
+            <param name="r" type="int[]">
                 <description>list of closest face indices, same size as p</description>
             </param>
-            <param name="s" type="table" item-type="int">
+            <param name="s" type="int[]">
                 <description>list of bools indicating on which side of the facet each query point lies, same size as p</description>
             </param>
         </return>
@@ -177,7 +181,7 @@
             </param>
         </params>
         <return>
-            <param name="c" type="table" item-type="double" size="3">
+            <param name="c" type="double[3]">
                 <description>vector of centroid coordinates</description>
             </param>
             <param name="vol" type="double">
@@ -226,8 +230,8 @@
     <command name="convexHull">
         <description>Given a set of points, compute the convex hull as a triangle mesh.</description>
         <params>
-            <param name="points" type="table" item-type="double">
-                <description>mesh</description>
+            <param name="points" type="double[]">
+                <description>array of points' coordinates, e.g. {x1, y1, z1, x2, y2, z2, ...}</description>
             </param>
         </params>
         <return>
@@ -242,10 +246,10 @@
             <param name="m" type="mesh">
                 <description>mesh</description>
             </param>
-            <param name="pt" type="table" item-type="double" size="3">
+            <param name="pt" type="double[3]">
                 <description>point on plane</description>
             </param>
-            <param name="n" type="table" item-type="double" size="3">
+            <param name="n" type="double[3]">
                 <description>normal of plane pointing away from inside</description>
             </param>
         </params>
@@ -253,7 +257,7 @@
             <param name="m" type="mesh">
                 <description>result mesh</description>
             </param>
-            <param name="j" type="table" item-type="int">
+            <param name="j" type="int[]">
                 <description>list of indices into [F;F.rows()+[1;2]] revealing "birth" facet</description>
             </param>
         </return>
@@ -266,7 +270,7 @@
             </param>
         </params>
         <return>
-            <param name="vol" type="table" item-type="double">
+            <param name="vol" type="double[]">
                 <description>list of tetrahedron volumes</description>
             </param>
         </return>
@@ -330,21 +334,21 @@
         </return>
     </command>
     <struct name="mesh">
-        <param name="vertices" type="table" item-type="double">
+        <param name="vertices" type="double[]">
             <description>vertices of the mesh (3 * n values)</description>
         </param>
-        <param name="indices" type="table" item-type="int">
+        <param name="indices" type="int[]">
             <description>triangle indices of the mesh (3 * m indices, zero-based)</description>
         </param>
-        <param name="normals" type="table" item-type="double" nullable="true">
+        <param name="normals" type="double[]" nullable="true">
             <description>per-vertex normals (3 * n values)</description>
         </param>
     </struct>
     <struct name="tetmesh">
-        <param name="vertices" type="table" item-type="double">
+        <param name="vertices" type="double[]">
             <description>vertices of the mesh (3 * n values)</description>
         </param>
-        <param name="indices" type="table" item-type="int">
+        <param name="indices" type="int[]">
             <description>tetrahedra indices of the mesh (4 * m indices, zero-based)</description>
         </param>
     </struct>
@@ -363,8 +367,8 @@
             </param>
         </params>
         <return>
-            <param name="transform" type="table" item-type="double">
-                <description>a 4×4 transform matrix as 12/16 values</description>
+            <param name="transform" type="double[12..16]">
+                <description>a 4×4 transform matrix as 12/16 values, row major</description>
             </param>
         </return>
     </script-function>

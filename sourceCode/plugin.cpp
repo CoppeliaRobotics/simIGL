@@ -166,6 +166,21 @@ public:
             v.push_back(m(i, 0));
     }
 
+    template<typename T>
+    void readVector(Matrix<T, Dynamic, 1> &m, const std::array<T, 3> &v)
+    {
+        m.resize(v.size());
+        for(size_t i = 0; i < v.size(); i++)
+            m(i, 0) = v[i];
+    }
+
+    template<typename T>
+    void writeVector(const Matrix<T, Dynamic, 1> &m, std::array<T, 3> &v)
+    {
+        for(size_t i = 0; i < m.rows(); i++)
+            v[i] = m(i, 0);
+    }
+
     void meshBoolean(meshBoolean_in *in, meshBoolean_out *out)
     {
         MatrixXd VA, VB, VC;
