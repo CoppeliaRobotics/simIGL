@@ -17,7 +17,7 @@ function sysCall_init()
     zOffset = 0
     sim.addLog(
         sim.verbosity_scriptinfos,
-        "This tool allows to create dummies from points sampled on mesh surfaces"
+        "This tool allows you to create dummies from points sampled on mesh surfaces"
     )
     showDlg()
     sim.broadcastMsg {
