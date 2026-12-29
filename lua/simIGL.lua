@@ -16,7 +16,7 @@ function simIGL.getMesh(h, options)
 end
 
 -- @fun meshBooleanShape convenience wrapper for simIGL.meshBoolean to operate on shapes directly
--- @arg table.int handles the handle of the input shapes
+-- @arg table.int handles the handles of the input shapes
 -- @arg int op the operation (see simIGL.boolean_op)
 -- @ret int handleResult the handle of the resulting shape
 function simIGL.meshBooleanShape(handles, op)
@@ -33,7 +33,7 @@ function simIGL.meshBooleanShape(handles, op)
 end
 
 -- @fun convexHullShape convenience wrapper for simIGL.convexHull to operate on shapes directly
--- @arg table.int handles the handle of the input shapes
+-- @arg table.int handles the handles of the input shapes
 -- @ret int handleResult the handle of the resulting shape
 function simIGL.convexHullShape(handles)
     local vert = {}

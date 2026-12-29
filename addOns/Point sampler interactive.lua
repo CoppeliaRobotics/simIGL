@@ -12,7 +12,7 @@ end
 function sysCall_init()
     simUI = require 'simUI'
     createDummies = false
-    sim.addLog(sim.verbosity_scriptinfos, "This tool allows to sample points in the scene")
+    sim.addLog(sim.verbosity_scriptinfos, "This tool allows you to sample points in the scene")
     showDlg()
     sim.broadcastMsg {
         id = 'pointSampler.enable',
